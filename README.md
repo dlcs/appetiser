@@ -51,6 +51,16 @@ uv run pytest
 
 These tests are dependent on `pytest-docker`, and use the [./tests/docker-compose.test.yml](./tests/docker-compose.test.yml) file. 
 
+### Pre-release e2e comparison
+
+[./e2e/compare_release.py](./e2e/compare_release.py) builds two git refs as Docker images, ingests every image under the input folders through both (default: `kdu_max`, thumbs `!1024,1024 !400,400 !200,200 !100,100`, 3 interleaved repeats), and compares outputs byte-for-byte (pixel diff when bytes differ), response dimensions, failures and timing:
+
+```sh
+uv run python e2e/compare_release.py --before 3.0.0 --after my-branch --inputs tests/fixtures samples
+```
+
+It needs Docker and the Kakadu binaries in `./local_data/kdu_src`. `report.md` (with a GO/NO-GO verdict; exit code 1 on NO-GO), `timings.csv` and `results.jsonl` are written to `e2e/results/<timestamp>/` (gitignored). Inputs are copied per build because appetiser writes `raw_*.tiff` intermediates beside the source. `--skip-build` reuses the last built images.
+
 
 ## API Documentation 
 

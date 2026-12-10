@@ -108,3 +108,6 @@ scratch
 # pycharm
 .idea/
 
+
+# pre-release e2e output
+e2e/results/
